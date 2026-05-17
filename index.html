@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คลัง AI Prompt ของฉัน</title>
+
+  <!-- Google Fonts: distinctive cyberpunk-ready pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — Cyberpunk Dark Theme
+    ============================================================ */
+    :root {
+      --bg-base:        #0b0f1a;
+      --bg-surface:     #111827;
+      --bg-card:        #151e2e;
+      --bg-card-hover:  #1a2540;
+      --bg-input:       #0d1320;
+
+      --cyan:           #00e5ff;
+      --cyan-dim:       rgba(0, 229, 255, 0.15);
+      --cyan-glow:      rgba(0, 229, 255, 0.35);
+      --mint:           #00ffa3;
+      --mint-dim:       rgba(0, 255, 163, 0.12);
+      --mint-glow:      rgba(0, 255, 163, 0.3);
+      --lavender:       #a78bfa;
+      --lavender-dim:   rgba(167, 139, 250, 0.15);
+      --lavender-glow:  rgba(167, 139, 250, 0.3);
+      --amber:          #fbbf24;
+      --amber-dim:      rgba(251, 191, 36, 0.12);
+
+      --text-primary:   #e2e8f0;
+      --text-secondary: #94a3b8;
+      --text-muted:     #4b5563;
+
+      --border-subtle:  rgba(255, 255, 255, 0.06);
+      --border-card:    rgba(0, 229, 255, 0.18);
+
+      --radius-sm:      6px;
+      --radius-md:      12px;
+      --radius-lg:      18px;
+
+      --font-display:   'Orbitron', monospace;
+      --font-mono:      'Share Tech Mono', monospace;
+      --font-body:      'Inter', sans-serif;
+
+      --transition:     all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+
+      /* Subtle grid texture overlay */
+      background-image:
+        linear-gradient(rgba(0, 229, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.015) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* ============================================================
+       SCROLLBAR
+    ============================================================ */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--cyan-dim); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(0, 229, 255, 0.4); }
+
+    /* ============================================================
+       LAYOUT WRAPPER
+    ============================================================ */
+    .app-wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    header {
+      position: relative;
+      padding: 52px 0 40px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Glowing orb behind the title */
+    header::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 520px;
+      height: 180px;
+      background: radial-gradient(ellipse, rgba(0, 229, 255, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .header-eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      opacity: 0.8;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--mint) 55%, var(--lavender) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .header-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      letter-spacing: 0.3px;
+      max-width: 520px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* Decorative horizontal rule */
+    .header-rule {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 34px 0 0;
+    }
+    .header-rule span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-card), transparent);
+    }
+    .header-rule i {
+      width: 6px;
+      height: 6px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--cyan);
+      display: inline-block;
+      font-style: normal;
+    }
+
+    /* ============================================================
+       SECTION TITLES
+    ============================================================ */
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-card);
+      max-width: 120px;
+    }
+
+    /* ============================================================
+       SECTION 1 — CATEGORY FILTER
+    ============================================================ */
+    .filter-section {
+      margin: 42px 0 36px;
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 1px;
+      padding: 9px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+      outline: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .filter-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--cyan-dim);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .filter-btn:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan-glow), inset 0 0 8px var(--cyan-dim);
+    }
+
+    .filter-btn:hover::before { opacity: 1; }
+
+    .filter-btn.active {
+      color: var(--bg-base);
+      background: var(--cyan);
+      border-color: var(--cyan);
+      font-weight: 600;
+      box-shadow: 0 0 18px var(--cyan-glow);
+    }
+
+    /* Category colour overrides */
+    .filter-btn[data-cat="Content Creation"]:hover,
+    .filter-btn[data-cat="Content Creation"].active {
+      --cat-color: var(--mint);
+      --cat-glow: var(--mint-glow);
+      --cat-dim: var(--mint-dim);
+    }
+    .filter-btn[data-cat="Marketing & Business"]:hover,
+    .filter-btn[data-cat="Marketing & Business"].active {
+      --cat-color: var(--lavender);
+      --cat-glow: var(--lavender-glow);
+      --cat-dim: var(--lavender-dim);
+    }
+    .filter-btn[data-cat="Coding Support"]:hover,
+    .filter-btn[data-cat="Coding Support"].active {
+      --cat-color: var(--amber);
+      --cat-glow: rgba(251,191,36,0.3);
+      --cat-dim: var(--amber-dim);
+    }
+
+    .filter-btn[data-cat="Content Creation"]:hover    { color: var(--mint);    border-color: var(--mint);    box-shadow: 0 0 12px var(--mint-glow), inset 0 0 8px var(--mint-dim); }
+    .filter-btn[data-cat="Content Creation"].active   { background: var(--mint);    border-color: var(--mint);    box-shadow: 0 0 18px var(--mint-glow); }
+    .filter-btn[data-cat="Marketing & Business"]:hover{ color: var(--lavender); border-color: var(--lavender); box-shadow: 0 0 12px var(--lavender-glow), inset 0 0 8px var(--lavender-dim); }
+    .filter-btn[data-cat="Marketing & Business"].active{ background: var(--lavender); border-color: var(--lavender); box-shadow: 0 0 18px var(--lavender-glow); }
+    .filter-btn[data-cat="Coding Support"]:hover      { color: var(--amber);   border-color: var(--amber);   box-shadow: 0 0 12px rgba(251,191,36,0.35), inset 0 0 8px var(--amber-dim); }
+    .filter-btn[data-cat="Coding Support"].active      { background: var(--amber);   border-color: var(--amber);   box-shadow: 0 0 18px rgba(251,191,36,0.35); }
+
+    /* ============================================================
+       SECTION 2 — PROMPT CARDS GRID
+    ============================================================ */
+    .cards-section {
+      margin-bottom: 52px;
+    }
+
+    /* Stats bar */
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .card-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .card-count span {
+      color: var(--cyan);
+      font-size: 14px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 22px;
+    }
+
+    /* === Individual Card === */
+    .prompt-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 24px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Glowing top-left corner accent */
+    .prompt-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 80px; height: 80px;
+      background: radial-gradient(circle at top left, var(--card-accent-dim, var(--cyan-dim)) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .prompt-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--card-accent, var(--cyan));
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 20px var(--card-glow, var(--cyan-glow));
+      transform: translateY(-3px);
+    }
+
+    /* Category-specific card accents */
+    .prompt-card[data-category="Content Creation"] {
+      --card-accent:     var(--mint);
+      --card-accent-dim: var(--mint-dim);
+      --card-glow:       var(--mint-glow);
+      border-color: rgba(0, 255, 163, 0.2);
+    }
+    .prompt-card[data-category="Marketing & Business"] {
+      --card-accent:     var(--lavender);
+      --card-accent-dim: var(--lavender-dim);
+      --card-glow:       var(--lavender-glow);
+      border-color: rgba(167, 139, 250, 0.2);
+    }
+    .prompt-card[data-category="Coding Support"] {
+      --card-accent:     var(--amber);
+      --card-accent-dim: var(--amber-dim);
+      --card-glow:       rgba(251,191,36,0.3);
+      border-color: rgba(251, 191, 36, 0.2);
+    }
+
+    /* Card header row */
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text-primary);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    /* Category badge */
+    .category-badge {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--card-accent-dim, var(--cyan-dim));
+      color: var(--card-accent, var(--cyan));
+      border: 1px solid var(--card-accent, var(--cyan));
+      opacity: 0.85;
+    }
+
+    /* Textarea */
+    .prompt-textarea {
+      width: 100%;
+      min-height: 120px;
+      max-height: 200px;
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.7;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+
+    .prompt-textarea:focus {
+      border-color: var(--card-accent, var(--cyan));
+      box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.08);
+      color: var(--text-primary);
+    }
+
+    /* Card footer */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* Copy button */
+    .copy-btn {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.5px;
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--card-accent, var(--cyan));
+      background: transparent;
+      color: var(--card-accent, var(--cyan));
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      background: var(--card-accent-dim, var(--cyan-dim));
+      box-shadow: 0 0 12px var(--card-glow, var(--cyan-glow));
+    }
+
+    .copy-btn.copied {
+      background: rgba(0, 255, 100, 0.12);
+      border-color: #00ff64;
+      color: #00ff64;
+      box-shadow: 0 0 12px rgba(0, 255, 100, 0.3);
+    }
+
+    /* Delete button */
+    .delete-btn {
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      background: transparent;
+      color: rgba(239, 68, 68, 0.5);
+      cursor: pointer;
+      transition: var(--transition);
+      line-height: 1;
+    }
+    .delete-btn:hover {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.6);
+      color: #ef4444;
+    }
+
+    /* Empty state */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      display: none;
+    }
+
+    .empty-state.visible { display: block; }
+
+    .empty-icon {
+      font-size: 44px;
+      margin-bottom: 16px;
+      opacity: 0.4;
+    }
+
+    .empty-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .empty-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    /* Card entrance animation */
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .prompt-card { animation: cardIn 0.3s ease both; }
+
+    /* ============================================================
+       SECTION 3 — QUICK ADD FORM
+    ============================================================ */
+    .add-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 30px 30px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ambient top glow */
+    .add-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 300px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--mint), transparent);
+      opacity: 0.6;
+    }
+
+    .add-section h2 {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    .add-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-group.full-width { grid-column: 1 / -1; }
+
+    label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px var(--cyan-dim);
+      background: rgba(13, 19, 32, 0.9);
+    }
+
+    .form-select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2300e5ff' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+
+    .form-select option {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .form-textarea {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.7;
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* Submit button */
+    .submit-row {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .form-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .save-btn {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 12px 28px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--mint) 100%);
+      color: var(--bg-base);
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .save-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.1);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .save-btn:hover {
+      box-shadow: 0 0 24px var(--cyan-glow), 0 4px 16px rgba(0,0,0,0.4);
+      transform: translateY(-1px);
+    }
+
+    .save-btn:hover::after { opacity: 1; }
+    .save-btn:active { transform: translateY(0); }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--bg-card);
+      border: 1px solid var(--mint);
+      color: var(--mint);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 0 24px var(--mint-glow);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+    }
+
+    footer span { color: var(--cyan); opacity: 0.6; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 640px) {
+      .app-wrapper { padding: 0 16px 48px; }
+      header { padding: 36px 0 28px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full-width { grid-column: 1; }
+      .submit-row { flex-direction: column; align-items: stretch; }
+      .save-btn { text-align: center; }
+      .toast { left: 16px; right: 16px; bottom: 16px; }
+      .stats-bar { flex-direction: column; align-items: flex-start; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <div class="app-wrapper">
+    <header>
+      <div class="header-eyebrow">// เครื่องมือส่วนตัว v1.0</div>
+      <h1>คลัง AI Prompt ของฉัน</h1>
+      <p class="header-desc">
+        เก็บ จัดหมวดหมู่ และคัดลอก Prompt AI ที่ดีที่สุดของคุณได้ทันที — บันทึกไว้ในเบราว์เซอร์ของคุณ
+      </p>
+      <div class="header-rule">
+        <span></span><i></i><span></span>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         SECTION 1 — CATEGORY FILTER
+    ============================================================ -->
+    <section class="filter-section" aria-label="กรองตามหมวดหมู่">
+      <div class="section-label">// กรองตามหมวดหมู่</div>
+      <div class="filter-buttons" id="filterButtons">
+        <button class="filter-btn active" data-cat="All">ทั้งหมด</button>
+        <button class="filter-btn" data-cat="Content Creation">สร้างคอนเทนต์</button>
+        <button class="filter-btn" data-cat="Marketing & Business">การตลาดและธุรกิจ</button>
+        <button class="filter-btn" data-cat="Coding Support">ช่วยเขียนโค้ด</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2 — PROMPT CARDS GRID
+    ============================================================ -->
+    <section class="cards-section" aria-label="Prompt cards">
+      <div class="stats-bar">
+        <div class="section-label" style="margin-bottom:0">// Prompts ของฉัน</div>
+        <div class="card-count">แสดง <span id="visibleCount">0</span> จาก <span id="totalCount">0</span> รายการ</div>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid">
+        <!-- Cards are injected by JS -->
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">🔍</div>
+          <div class="empty-title">ไม่พบ Prompt</div>
+          <div class="empty-sub">ลองเปลี่ยนหมวดหมู่ หรือเพิ่ม Prompt ใหม่ด้านล่าง</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3 — QUICK ADD FORM
+    ============================================================ -->
+    <section class="add-section" aria-label="Add new prompt">
+      <div class="section-label">// เพิ่ม Prompt ใหม่</div>
+      <h2>เพิ่มด่วน</h2>
+      <p class="add-subtitle">Prompt ใหม่จะถูกบันทึกลงใน local storage ของเบราว์เซอร์ทันที</p>
+
+      <div class="form-grid" id="addForm">
+        <!-- Title -->
+        <div class="form-group">
+          <label for="inputTitle">ชื่อ Prompt</label>
+          <input
+            type="text"
+            id="inputTitle"
+            class="form-input"
+            placeholder="เช่น ผู้ช่วยเขียนบทความบล็อก"
+            maxlength="80"
+          />
+        </div>
+
+        <!-- Category -->
+        <div class="form-group">
+          <label for="inputCategory">หมวดหมู่</label>
+          <select id="inputCategory" class="form-select">
+            <option value="Content Creation">สร้างคอนเทนต์</option>
+            <option value="Marketing & Business">การตลาดและธุรกิจ</option>
+            <option value="Coding Support">ช่วยเขียนโค้ด</option>
+          </select>
+        </div>
+
+        <!-- Prompt Text -->
+        <div class="form-group full-width">
+          <label for="inputPrompt">เนื้อหา Prompt</label>
+          <textarea
+            id="inputPrompt"
+            class="form-textarea"
+            placeholder="วาง Prompt ของคุณที่นี่..."
+          ></textarea>
+        </div>
+
+        <!-- Submit -->
+        <div class="submit-row">
+          <span class="form-hint">// บันทึกใน localStorage</span>
+          <button class="save-btn" id="saveBtn" onclick="savePrompt()">
+            บันทึก Prompt ⚡
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <span>คลัง AI PROMPT ของฉัน</span> — ข้อมูลถูกเก็บในเบราว์เซอร์ของคุณ ไม่มีเซิร์ฟเวอร์ ไม่มีการติดตาม
+    </footer>
+  </div><!-- /.app-wrapper -->
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ============================================================
+       CONSTANTS & STATE
+    ============================================================ */
+    const STORAGE_KEY   = 'aiPromptLibrary_v1';
+    let   activeFilter  = 'All';  // currently selected category
+
+    /**
+     * DEFAULT PROMPTS — loaded into localStorage only on first visit
+     * (one per category).
+     */
+    const DEFAULT_PROMPTS = [
+      {
+        id: 'default_1',
+        title: 'Long-Form Blog Post Writer',
+        category: 'Content Creation',
+        text: `You are an expert content writer. Write a comprehensive, SEO-optimised blog post about [TOPIC].
+
+Structure:
+- Engaging H1 title with the primary keyword
+- Brief intro (hook + what the reader will learn)
+- 5–7 H2 sections with detailed body copy
+- Practical tips or numbered steps where relevant
+- A strong conclusion with a clear CTA
+
+Tone: Conversational yet authoritative. Aim for 1,500–2,000 words. Avoid filler phrases and passive voice. Include relevant examples and data points.`,
+        createdAt: Date.now() - 86400000 * 3
+      },
+      {
+        id: 'default_2',
+        title: 'Value Proposition & Tagline Generator',
+        category: 'Marketing & Business',
+        text: `Act as a senior brand strategist. Based on the following product/service description, generate:
+
+1. Three unique value propositions (one sentence each) targeting [TARGET AUDIENCE]
+2. Five punchy taglines (max 8 words each)
+3. A short elevator pitch (60 words) for a cold outreach email
+
+Product Description: [INSERT DESCRIPTION]
+Unique Differentiators: [INSERT USPs]
+Brand Tone: [e.g. Bold & Disruptive / Warm & Trustworthy / Premium & Minimal]
+
+Explain the reasoning behind each tagline so I can make an informed choice.`,
+        createdAt: Date.now() - 86400000 * 2
+      },
+      {
+        id: 'default_3',
+        title: 'Code Review & Refactor Assistant',
+        category: 'Coding Support',
+        text: `You are a senior software engineer conducting a thorough code review. Analyse the code snippet below and provide:
+
+1. **Bugs & Errors** — List any logic bugs, off-by-one errors, or runtime issues with line references.
+2. **Performance** — Identify bottlenecks (e.g. O(n²) loops, redundant re-renders, N+1 queries).
+3. **Readability** — Note naming issues, missing comments, or confusing logic.
+4. **Security** — Flag any XSS, injection risks, or exposed secrets.
+5. **Refactored Version** — Provide a clean, improved version of the code with inline comments explaining key changes.
+
+Language: [e.g. Python / TypeScript / Go]
+
+\`\`\`
+[PASTE CODE HERE]
+\`\`\``,
+        createdAt: Date.now() - 86400000
+      }
+    ];
+
+    /* ============================================================
+       LOCAL STORAGE HELPERS
+    ============================================================ */
+
+    /** Load all prompts from localStorage. Returns an array. */
+    function loadPrompts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        console.warn('Could not parse localStorage:', e);
+        return null;
+      }
+    }
+
+    /** Save the prompts array to localStorage. */
+    function savePrompts(prompts) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(prompts));
+    }
+
+    /** Initialise: if localStorage is empty, seed with defaults. */
+    function initStorage() {
+      const stored = loadPrompts();
+      if (!stored) {
+        savePrompts(DEFAULT_PROMPTS);
+        return DEFAULT_PROMPTS;
+      }
+      return stored;
+    }
+
+    /* ============================================================
+       RENDER CARDS
+    ============================================================ */
+
+    /**
+     * Build and inject prompt cards into the grid.
+     * @param {Array}  prompts       — full list from storage
+     * @param {string} filterCategory — 'All' or a category string
+     */
+    function renderCards(prompts, filterCategory) {
+      const grid       = document.getElementById('cardsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const totalCount = document.getElementById('totalCount');
+      const visibleCount = document.getElementById('visibleCount');
+
+      // Remove old cards (keep the empty-state div)
+      const oldCards = grid.querySelectorAll('.prompt-card');
+      oldCards.forEach(c => c.remove());
+
+      const filtered = filterCategory === 'All'
+        ? prompts
+        : prompts.filter(p => p.category === filterCategory);
+
+      // Update counters
+      totalCount.textContent   = prompts.length;
+      visibleCount.textContent = filtered.length;
+
+      // Show / hide empty state
+      if (filtered.length === 0) {
+        emptyState.classList.add('visible');
+      } else {
+        emptyState.classList.remove('visible');
+      }
+
+      // Render each card with a staggered animation delay
+      filtered.forEach((prompt, idx) => {
+        const card = buildCard(prompt, idx);
+        grid.appendChild(card);
+      });
+    }
+
+    /**
+     * Build a single .prompt-card DOM element from a prompt object.
+     * @param {Object} prompt
+     * @param {number} idx    — for animation delay
+     * @returns {HTMLElement}
+     */
+    function buildCard(prompt, idx) {
+      const card = document.createElement('article');
+      card.className = 'prompt-card';
+      card.dataset.category = prompt.category;
+      card.dataset.id       = prompt.id;
+      card.style.animationDelay = `${idx * 55}ms`;
+
+      // Sanitise text for textarea (prevent XSS via assignment)
+      card.innerHTML = `
+        <div class="card-header">
+          <h3 class="card-title"></h3>
+          <span class="category-badge"></span>
+        </div>
+        <textarea class="prompt-textarea" readonly aria-label="Prompt text for ${escapeHtml(prompt.title)}"></textarea>
+        <div class="card-footer">
+          <span class="card-meta" id="meta_${prompt.id}">// ${formatDate(prompt.createdAt)}</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="delete-btn" aria-label="ลบ prompt" title="ลบ prompt นี้">🗑</button>
+            <button class="copy-btn" aria-label="คัดลอก prompt ไปยังคลิปบอร์ด">คัดลอก 📋</button>
+          </div>
+        </div>
+      `;
+
+      // Set text content safely
+      card.querySelector('.card-title').textContent    = prompt.title;
+      card.querySelector('.category-badge').textContent = prompt.category;
+      card.querySelector('.prompt-textarea').value     = prompt.text;
+
+      // ---- COPY BUTTON LOGIC ----
+      const copyBtn = card.querySelector('.copy-btn');
+      copyBtn.addEventListener('click', () => {
+        const textToCopy = card.querySelector('.prompt-textarea').value;
+
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          // Success: temporarily update button text
+          copyBtn.textContent = 'คัดลอกแล้ว! ✅';
+          copyBtn.classList.add('copied');
+
+          setTimeout(() => {
+            copyBtn.textContent = 'คัดลอก 📋';
+            copyBtn.classList.remove('copied');
+          }, 2000);
+        }).catch(err => {
+          console.error('Clipboard write failed:', err);
+          showToast('⚠ ไม่สามารถคัดลอกได้ กรุณาคัดลอกด้วยตนเอง');
+        });
+      });
+
+      // ---- DELETE BUTTON LOGIC ----
+      const deleteBtn = card.querySelector('.delete-btn');
+      deleteBtn.addEventListener('click', () => {
+        deletePrompt(prompt.id);
+      });
+
+      return card;
+    }
+
+    /* ============================================================
+       FILTER LOGIC
+    ============================================================ */
+
+    /** Wire up filter button clicks */
+    function initFilter() {
+      const container = document.getElementById('filterButtons');
+      container.addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+
+        // Update active state
+        container.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        activeFilter = btn.dataset.cat;
+
+        const prompts = loadPrompts() || [];
+        renderCards(prompts, activeFilter);
+      });
+    }
+
+    /* ============================================================
+       SAVE NEW PROMPT (Quick Add Form)
+    ============================================================ */
+
+    function savePrompt() {
+      const titleEl    = document.getElementById('inputTitle');
+      const categoryEl = document.getElementById('inputCategory');
+      const promptEl   = document.getElementById('inputPrompt');
+
+      const title    = titleEl.value.trim();
+      const category = categoryEl.value;
+      const text     = promptEl.value.trim();
+
+      // --- Validation ---
+      if (!title) {
+        highlightError(titleEl, 'กรุณากรอกชื่อ Prompt');
+        return;
+      }
+      if (!text) {
+        highlightError(promptEl, 'กรุณากรอกเนื้อหา Prompt');
+        return;
+      }
+
+      // --- Build new prompt object ---
+      const newPrompt = {
+        id:        'prompt_' + Date.now(),
+        title,
+        category,
+        text,
+        createdAt: Date.now()
+      };
+
+      // --- Persist to localStorage ---
+      const prompts = loadPrompts() || [];
+      prompts.unshift(newPrompt);   // add to top
+      savePrompts(prompts);
+
+      // --- Re-render ---
+      // If current filter matches the new category (or is 'All'), keep filter; else switch to All
+      if (activeFilter !== 'All' && activeFilter !== category) {
+        activeFilter = 'All';
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.cat === 'All');
+        });
+      }
+      renderCards(prompts, activeFilter);
+
+      // --- Reset form ---
+      titleEl.value  = '';
+      promptEl.value = '';
+
+      // --- User feedback ---
+      showToast('✅ บันทึก Prompt เรียบร้อยแล้ว!');
+    }
+
+    /** Briefly highlight an input field to indicate a validation error */
+    function highlightError(el, message) {
+      el.style.borderColor = '#ef4444';
+      el.style.boxShadow   = '0 0 0 2px rgba(239,68,68,0.2)';
+      el.focus();
+      showToast('⚠ ' + message);
+      setTimeout(() => {
+        el.style.borderColor = '';
+        el.style.boxShadow   = '';
+      }, 2000);
+    }
+
+    /* ============================================================
+       DELETE PROMPT
+    ============================================================ */
+
+    function deletePrompt(id) {
+      const prompts = loadPrompts() || [];
+      const updated = prompts.filter(p => p.id !== id);
+      savePrompts(updated);
+      renderCards(updated, activeFilter);
+      showToast('🗑 ลบ Prompt แล้ว');
+    }
+
+    /* ============================================================
+       TOAST NOTIFICATION
+    ============================================================ */
+
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+
+      // Clear any existing timer so rapid calls don't conflict
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    /* ============================================================
+       UTILITIES
+    ============================================================ */
+
+    /** Basic HTML entity escaping */
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /** Format a timestamp as a short readable date */
+    function formatDate(ts) {
+      const d = new Date(ts);
+      return d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    /* ============================================================
+       ENTRY POINT — runs on page load
+    ============================================================ */
+    (function init() {
+      const prompts = initStorage();   // seed defaults if first visit
+      initFilter();                    // wire filter buttons
+      renderCards(prompts, activeFilter); // initial render
+    })();
+  </script>
+
+</body>
+</html>
